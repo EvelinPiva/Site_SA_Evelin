@@ -1,0 +1,109 @@
+
+* {
+    margin: 0;
+    padding: 0;
+   
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #ffffff;
+    color: #333;
+}
+
+
+.cabos-box {
+    background: white;
+    padding: 25px;
+    margin: 35px 0;
+    border-radius: 14px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.20);
+    transition: 0.3s ease;
+    border-left: 6px solid #2980b9;
+}
+
+.cabos-box:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.28);
+}
+
+.cabos-box h2 {
+    color: #1b4f72;
+    font-size: 1.7rem;
+    margin-bottom: 12px;
+}
+
+.cabos-box p {
+    line-height: 1.6;
+    font-size: 1rem;
+    margin-bottom: 10px;
+}
+
+
+.cabos-img {
+    width: 100%;
+    border-radius: 14px;
+    margin-top: 18px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.30);
+    transition: 0.3s ease;
+}
+
+
+.cabos-img:hover {
+    transform: scale(1.03);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+}
+
+header {
+    background-color: #c0392b;
+    color: white;
+    text-align: center;
+    padding: 1.5em 0;
+}
+
+nav {
+    background-color: #e74c3c;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    
+}
+
+nav li {
+    margin: 0.5em 1em;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 0.5em;
+}
+
+nav a:hover {
+    background-color: #c0392b;
+    border-radius: 4px;
+}
+
+main {
+    max-width: 1000px;
+    margin: 2em auto;
+    padding: 0 2em;
+}
+
+h2 {
+    color: #c0392b;
+    margin-bottom: 0.5em;
+}
+
+footer {
+    background-color: #f4f4f4;
+    text-align: center;
+    padding: 1em;
+    font-size: 0.9em;
+    color: #777;
+    margin-top: 3em;
+}

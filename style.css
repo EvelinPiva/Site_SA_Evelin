@@ -1,0 +1,267 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+.video-container {
+    display: flex;
+    justify-content: center;
+    margin: 40px auto;
+    padding: 12px;
+    border-radius: 20px;
+    background: linear-gradient(45deg, #00a2ff, #0066ff, #00e1ff, #0099ff);
+    background-size: 300% 300%;
+    transition: 0.4s ease-in-out;
+    width: fit-content;
+}
+
+
+.video-container iframe {
+    border-radius: 12px;
+    transition: 0.4s ease-in-out;
+    box-shadow: 0 0 15px rgba(0, 140, 255, 0.5);
+}
+
+
+.video-container:hover {
+    animation: bordaNeon 4s infinite alternate;
+    transform: scale(1.05);
+}
+
+
+.video-container:hover iframe {
+    box-shadow: 0 0 30px rgba(0, 200, 255, 0.9);
+}
+
+
+@keyframes bordaNeon {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #ffffff;
+    color: #333;
+    line-height: 1.6;
+}
+details summary {
+    cursor: pointer;
+    position: relative;
+    padding-left: 25px;
+    font-weight: 600;
+}
+
+details summary::before {
+    content: "▶";
+    position: absolute;
+    left: 0;
+    top: 0;
+    transition: transform 0.3s ease;
+}
+
+details[open] summary::before {
+    transform: rotate(90deg);
+}
+
+
+
+.imagem-topo img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+
+header {
+    background-color: #004d99;
+    color: white;
+    text-align: center;
+    padding: 1.5em 0;
+}
+
+header h1 {
+    font-size: 2.2em;
+}
+
+nav {
+    background-color: #0066cc;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+nav li {
+    margin: 0.5em 1em;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.5em;
+    transition: background 0.3s;
+}
+
+nav a:hover {
+    background-color: #004d99;
+    border-radius: 4px;
+}
+
+main {
+    max-width: 1000px;
+    margin: 2em auto;
+    padding: 0 2em;
+}
+
+main h2 {
+    margin-bottom: 0.5em;
+    color: #004d99;
+}
+
+main p, main li {
+    font-size: 1.1em;
+    margin-bottom: 1em;
+}
+
+.destaques ul {
+    padding-left: 1.5em;
+}
+
+
+footer {
+    background-color: #eeeeee;
+    text-align: center;
+    padding: 1em;
+    margin-top: 3em;
+    font-size: 0.9em;
+    color: #666;
+}
+.imagem-topo {
+    width: 100%;
+    max-height: 500px; /* Limita a altura da imagem */
+    overflow: hidden;
+
+}
+
+.imagem-topo img {
+    width: 100%;
+    height: auto; /* Mantém proporção */
+    display: block;
+    object-fit: cover; /* Cobre o espaço mantendo estética */
+}
+
+.hover-neon {
+    transition: box-shadow 0.3s ease, filter 0.3s ease;
+  }
+  
+  .hover-neon:hover {
+    box-shadow: 0 0 10px rgb(214, 245, 245), 
+                0 0 20px rgba(0, 255, 255, 0.6),
+                0 0 40px rgba(0, 0, 0, 0.5), 
+                0 0 80px rgba(0, 0, 0, 0.589);
+    filter: brightness(1.2);
+  }
+  details {
+    margin: 1em 0;
+    padding: 0.8em 1em;
+    background: #f5faff;
+    border: 1px solid #cce0ff;
+    border-radius: 6px;
+    transition: 0.3s ease-in-out;
+}
+
+details:hover {
+    border-color: #80bfff;
+    background: #eaf4ff;
+}
+
+summary {
+    font-size: 1.1em;
+    font-weight: 600;
+    color: #004d99;
+    cursor: pointer;
+    outline: none;
+    padding: 0.3em 0;
+    list-style: none;
+}
+
+summary::marker {
+    content: "➤ ";
+    color: #004d99;
+    font-size: 1.2em;
+}
+
+/* Quando o details está aberto */
+details[open] summary::marker {
+    content: "▼ ";
+}
+
+details p, details a {
+    margin-top: 0.8em;
+    font-size: 1em;
+}
+
+details a {
+    display: inline-block;
+    margin-top: 0.5em;
+    text-decoration: none;
+    font-weight: bold;
+    color: #0066cc;
+}
+
+details a:hover {
+    text-decoration: underline;
+}
+details img{
+    width: 100%;
+    height: auto; /* Mantém proporção */
+}
+div p{
+    text-align: center;
+}
+summary {
+    position: relative;
+    padding-left: 25px; /* Espaço para o ícone */
+}
+
+summary::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 4px;
+    width: 14px;
+    height: 14px;
+    background-image: url('          '); /* Ícone SVG moderno (pode trocar depois) */
+    background-size: contain;
+    background-repeat: no-repeat;
+    transition: transform 0.3s ease;
+    filter: drop-shadow(0 0 3px #00e6ff);
+}
+
+/* Gira automaticamente quando abre */
+details[open] summary::before {
+    transform: rotate(90deg);
+}
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+
+    /* Imagem de fundo */
+    background-image: url("img.png");
+    background-size: cover;           /* faz a imagem cobrir toda a tela */
+    background-position: center;      /* centraliza a imagem */
+    background-repeat: no-repeat;     /* evita repetição */
+    background-attachment: fixed;     /* deixa o fundo fixo ao rolar a página */
+}

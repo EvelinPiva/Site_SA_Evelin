@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Início | Portal de Educação Técnica</title>
+    <link rel="shortcut icon" href="./map.png" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="imagem-topo">
+        <img src="./Fluxograma e Código Python Em Destaque.jpg" class="hover-neon">
+        
+    </div>
+
+    <header>
+        <h1>Portal de Educação Técnica</h1>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Início</a></li>
+            <li><a href="indexServicos.html">Serviços</a></li>
+            <li><a href="indexBanco.html">Banco de Dados</a></li>
+            <li><a href="indexALC.html">Algoritmos e Lógica</a></li>
+            <li><a href="indexComp.html">Componentes Eletrônicos</a></li>
+        </ul>
+    </nav>
+    <div class="video-container">
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/e49RAvJ6jqw?si=isLGCKJqspHdUP7n" 
+    title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; 
+    gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+
+    <main>
+        <section class="introducao">
+            <h2>Bem-vindo ao nosso portal</h2>
+            <p>
+                Este site foi desenvolvido para fornecer conteúdos técnicos de forma acessível, organizada e confiável. 
+                Aqui você encontrará materiais sobre lógica computacional, banco de dados, serviços, TI e eletrônica, 
+                com linguagem clara e recursos visuais de apoio.
+            </p>
+        </section>
+
+        <section class="destaques">
+            <h2>Áreas de Estudo</h2>
+
+            <details>
+                <summary>📌 Algoritmos e Lógica Computacional</summary>
+                <p>Fluxogramas, algoritmos, Portugol, variáveis, vetores e exemplos práticos de código com lógica de programação.</p>
+                <img src="imagem3.jpg" alt="">
+                <a href="indexALC.html">👉 Acessar Conteúdo de Algoritmos</a>
+            </details>
+
+            <details>
+                <summary>📊 Banco de Dados</summary>
+                <p>Conceito de SGBD, MER, DER, tabelas, dicionário de dados e modelagem estruturada para sistemas reais.</p>
+                <img src="banco_de_dados.webp" alt="">
+                <a href="indexBanco.html">👉 Acessar Conteúdo de Banco de Dados</a>
+            </details>
+
+            <details>
+                <summary>🔌 Componentes Eletrônicos e Arduino</summary>
+                <p>Fundamentos de eletrônica, sensores, Arduino, entradas e saídas digitais/analógicas e scripts para cálculo elétrico.</p>
+                <a href="indexComp.html">👉 Acessar Conteúdo de Eletrônica</a>
+                <img src="arduino.jpg" alt="">
+            </details>
+
+            <details>
+                <summary>💻 Fundamentos de TI e Serviços</summary>
+                <p>Hardware, sistema operacional, sistemas de arquivos, softwares de escritório e práticas de tecnologia aplicada.</p>
+                <a href="indexServicos.html">👉 Acessar Conteúdo de TI e Serviços</a>
+                <img src="ti.jpg" alt="">
+            </details>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Portal Técnico. Todos os direitos reservados.</p>
+    </footer>
+<script>
+    document.querySelectorAll("details").forEach((detalhe, index) => {
+
+        const salvo = localStorage.getItem("details" + index);
+        if (salvo === "open") {
+            detalhe.setAttribute("open", "");
+        }
+
+     
+        detalhe.addEventListener("toggle", () => {
+            if (detalhe.open) {
+                localStorage.setItem("details" + index, "open");
+            } else {
+                localStorage.setItem("details" + index, "close");
+            }
+        });
+    });
+</script>
+</body>
+</html>

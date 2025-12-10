@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algoritmos e Lógica | Portal de Educação Técnica</title>
+    <link rel="shortcut icon" href="./map.png" type="image/x-icon">
+    <link rel="stylesheet" href="styleALC.css">
+</head>
+<body>
+
+    <header>
+        <h1>Algoritmos e Lógica Computacional</h1>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Início</a></li>
+            <li><a href="indexServicos.html">Serviços</a></li>
+            <li><a href="indexBanco.html">Banco de Dados</a></li>
+            <li><a href="indexALC.html">Algoritmos e Lógica</a></li>
+            <li><a href="indexComp.html">Componentes Eletrônicos</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section>
+            <h2>O que são Algoritmos?</h2>
+            <p>Algoritmos são sequências de passos bem definidos para resolver problemas computacionais. São fundamentais para o desenvolvimento de software.</p>
+        </section>
+
+        <section>
+            <h2>Conteúdos chave</h2>
+            <ul>
+                <li>✔️ Estruturas de decisão e repetição</li>
+                <li>✔️ Variáveis, operadores e lógica booleana</li>
+                <li>✔️ Fluxogramas e pseudocódigo</li>
+            </ul>
+        </section>
+
+      
+      
+        <section>
+            <h2>1) Ordenar números de 1 a 20</h2>
+            <button onclick="ordenarCrescente()">Ordem Crescente</button>
+            <button onclick="ordenarDecrescente()">Ordem Decrescente</button>
+            <p id="ordem20"></p>
+        </section>
+
+       
+        <section>
+            <h2>2) Ordenar 10 números aleatórios (Bubble Sort)</h2>
+            <button onclick="bubbleSortRandom()">Gerar e Ordenar</button>
+            <p id="bubble"></p>
+        </section>
+
+        
+        <section>
+            <h2>3) Somar 10 números aleatórios (1 a 220)</h2>
+            <button onclick="somarArray()">Somar</button>
+            <p id="soma"></p>
+        </section>
+
+
+        <section>
+            <h2>4) Matriz 3x3 de números aleatórios (1 a 20)</h2>
+            <button onclick="gerarMatriz()">Gerar Matriz</button>
+            <pre id="matriz"></pre>
+        </section>
+
+     
+        <section>
+            <h2>5) Cálculo de IMC</h2>
+            <input type="number" id="peso" placeholder="Peso (kg)">
+            <input type="number" id="altura" placeholder="Altura (m)">
+            <button onclick="calcIMC()">Calcular</button>
+            <p id="imc"></p>
+        </section>
+
+     
+        <section>
+            <h2>6) Conversão de Temperatura (°C ↔ °F)</h2>
+            <input type="number" id="temp" placeholder="Valor">
+            <button onclick="cToF()">C → F</button>
+            <button onclick="fToC()">F → C</button>
+            <p id="tempResult"></p>
+        </section>
+
+        <section>
+            <h2>7) Busca Linear</h2>
+            <p>
+                A busca linear é uma técnica simples que percorre um vetor elemento por elemento até encontrar o valor desejado.
+                Ela é utilizada quando os dados não estão ordenados, verificando cada posição até localizar o item procurado
+                (ou concluir que ele não está presente).
+            </p>
+
+            <button onclick="executarBusca()">Executar Busca</button>
+            <p id="busca"></p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Portal Técnico. Todos os direitos reservados.</p>
+    </footer>
+
+
+<script>
+
+function ordenarCrescente() {
+    const arr = [...Array(20).keys()].map(n => n + 1);
+    document.getElementById("ordem20").innerText = arr.join(", ");
+}
+
+function ordenarDecrescente() {
+    const arr = [...Array(20).keys()].map(n => n + 1).reverse();
+    document.getElementById("ordem20").innerText = arr.join(", ");
+}
+
+
+function bubbleSortRandom() {
+    let arr = [];
+    for (let i = 0; i < 10; i++) arr.push(Math.floor(Math.random() * 20) + 1);
+
+    let original = [...arr];
+
+    let len = arr.length;
+    for (let i = 0; i < len; i++) {
+        for (let j = 0; j < len - 1; j++) {
+            if (arr[j] > arr[j + 1]) {
+                let tmp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = tmp;
+            }
+        }
+    }
+
+    document.getElementById("bubble").innerText =
+        "Original: " + original.join(", ") + "\nOrdenado: " + arr.join(", ");
+}
+
+
+function somarArray() {
+    let arr = [];
+    for (let i = 0; i < 10; i++) arr.push(Math.floor(Math.random() * 220) + 1);
+
+    const soma = arr.reduce((a, b) => a + b, 0);
+
+    document.getElementById("soma").innerText =
+        "Números: " + arr.join(", ") + "\nSoma total: " + soma;
+}
+
+
+function gerarMatriz() {
+    let matriz = [];
+    for (let i = 0; i < 3; i++) {
+        let linha = [];
+        for (let j = 0; j < 3; j++) {
+            linha.push(Math.floor(Math.random() * 20) + 1);
+        }
+        matriz.push(linha);
+    }
+
+    document.getElementById("matriz").innerText =
+        matriz.map(l => l.join(" | ")).join("\n");
+}
+
+
+function calcIMC() {
+    const peso = parseFloat(document.getElementById("peso").value);
+    const altura = parseFloat(document.getElementById("altura").value);
+
+    if (!peso || !altura) {
+        document.getElementById("imc").innerText = "Preencha os campos!";
+        return;
+    }
+
+    const imc = peso / (altura * altura);
+
+    document.getElementById("imc").innerText =
+        "Seu IMC é: " + imc.toFixed(2);
+}
+
+
+function cToF() {
+    const c = parseFloat(document.getElementById("temp").value);
+    document.getElementById("tempResult").innerText = `${c}°C = ${(c * 9/5 + 32).toFixed(2)}°F`;
+}
+
+function fToC() {
+    const f = parseFloat(document.getElementById("temp").value);
+    document.getElementById("tempResult").innerText = `${f}°F = ${((f - 32) * 5/9).toFixed(2)}°C`;
+}
+
+
+function executarBusca() {
+    let arr = [];
+    for (let i = 0; i < 10; i++) arr.push(Math.floor(Math.random() * 20) + 1);
+
+    const procurar = arr[Math.floor(Math.random() * 10)];
+
+    let index = -1;
+    for (let i = 0; i < arr.length; i++) {
+        if (arr[i] === procurar) {
+            index = i;
+            break;
+        }
+    }
+
+    document.getElementById("busca").innerText =
+        `Array: ${arr.join(", ")}\nProcurando: ${procurar}\nResultado: ` +
+        (index >= 0 ? `Encontrado na posição ${index}` : "Não encontrado");
+}
+</script>
+
+</body>
+</html>

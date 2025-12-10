@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Componentes Eletrônicos | Portal de Educação Técnica</title>
+    <link rel="shortcut icon" href="./map.png" type="image/x-icon">
+    <link rel="stylesheet" href="styleComp.css">
+</head>
+<body>
+
+    <header>
+        <h1>Componentes Eletrônicos</h1>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Início</a></li>
+            <li><a href="indexServicos.html">Serviços</a></li>
+            <li><a href="indexBanco.html">Banco de Dados</a></li>
+            <li><a href="indexALC.html">Algoritmos e Lógica</a></li>
+            <li><a href="indexComp.html">Componentes Eletrônicos</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section>
+            <h2>Sobre os Componentes</h2>
+            <p>Compreender os componentes eletrônicos é essencial para montagem de circuitos e desenvolvimento de projetos práticos em eletrônica digital e analógica.</p>
+        </section>
+
+        <section>
+            <h2>Componentes principais</h2>
+            <ul>
+                <li>✔️ Resistores, capacitores, diodos</li>
+                <li>✔️ Transistores e LEDs</li>
+                <li>✔️ Placas Arduino e protoboard</li>
+            </ul>
+        </section>
+
+        <hr>
+
+    
+        <section>
+            <h2>8) Calculadora da Lei de Ohm</h2>
+
+            <input id="v" type="number" placeholder="Tensão (V)">
+            <input id="i" type="number" placeholder="Corrente (A)">
+            <input id="r" type="number" placeholder="Resistência (Ω)">
+
+            <button onclick="calcTensao()">Calcular Tensão</button>
+            <button onclick="calcCorrente()">Calcular Corrente</button>
+            <button onclick="calcResistencia()">Calcular Resistência</button>
+
+            <p id="ohm"></p>
+        </section>
+
+        <section>
+            <h2>9) Calculadora de Potência</h2>
+
+            <input id="pv" type="number" placeholder="Tensão (V)">
+            <input id="pi" type="number" placeholder="Corrente (A)">
+            <input id="pr" type="number" placeholder="Resistência (Ω)">
+
+            <button onclick="calcPotenciaVI()">P = V × I</button>
+            <button onclick="calcPotenciaVR()">P = V² ÷ R</button>
+            <button onclick="calcPotenciaIR()">P = I² × R</button>
+
+            <p id="pot"></p>
+        </section>
+
+        
+        <section>
+            <h2>10 Leitura de Sensor + Ação Digital</h2>
+
+            <input id="sensor" type="number" placeholder="Valor do sensor (0 a 1023)">
+            <button onclick="lerSensor()">Ler Sensor</button>
+
+            <p id="sensorOut"></p>
+        </section>
+        <p>Vídeo utlizando Arduíno em sala de aula:</p><br>
+        <div class="video-container">
+            <video autoplay muted controls loop class="meu-video">
+              <source src="./Video_20251210_085640_362.mp4" type="video/mp4">
+              Seu navegador não suporta vídeo.
+            </video>
+          </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Portal Técnico. Todos os direitos reservados.</p>
+    </footer>
+
+
+<script>
+
+function calcTensao() {
+    const i = parseFloat(document.getElementById("i").value);
+    const r = parseFloat(document.getElementById("r").value);
+    document.getElementById("ohm").innerText = i && r ? `V = ${i * r} Volts` : "Preencha Corrente e Resistência.";
+}
+
+function calcCorrente() {
+    const v = parseFloat(document.getElementById("v").value);
+    const r = parseFloat(document.getElementById("r").value);
+    document.getElementById("ohm").innerText = v && r ? `I = ${(v / r).toFixed(3)} A` : "Preencha Tensão e Resistência.";
+}
+
+function calcResistencia() {
+    const v = parseFloat(document.getElementById("v").value);
+    const i = parseFloat(document.getElementById("i").value);
+    document.getElementById("ohm").innerText = v && i ? `R = ${(v / i).toFixed(3)} Ω` : "Preencha Tensão e Corrente.";
+}
+
+// ---------------- POTÊNCIA ELÉTRICA ----------------
+function calcPotenciaVI() {
+    const v = parseFloat(document.getElementById("pv").value);
+    const i = parseFloat(document.getElementById("pi").value);
+    document.getElementById("pot").innerText = v && i ? `P = ${v * i} Watts` : "Preencha V e I.";
+}
+
+function calcPotenciaVR() {
+    const v = parseFloat(document.getElementById("pv").value);
+    const r = parseFloat(document.getElementById("pr").value);
+    document.getElementById("pot").innerText = v && r ? `P = ${(v * v / r).toFixed(2)} Watts` : "Preencha V e R.";
+}
+
+function calcPotenciaIR() {
+    const i = parseFloat(document.getElementById("pi").value);
+    const r = parseFloat(document.getElementById("pr").value);
+    document.getElementById("pot").innerText = i && r ? `P = ${(i * i * r).toFixed(2)} Watts` : "Preencha I e R.";
+}
+
+
+function lerSensor() {
+    const valor = parseInt(document.getElementById("sensor").value);
+
+    if (isNaN(valor) || valor < 0 || valor > 1023) {
+        document.getElementById("sensorOut").innerText = "Valor inválido! Digite 0 a 1023.";
+        return;
+    }
+
+    let saida = "";
+
+    if (valor < 300) {
+        saida = "LED VERDE LIGADO (nível baixo)";
+    } else if (valor < 700) {
+        saida = "LED AMARELO LIGADO (nível médio)";
+    } else {
+        saida = "LED VERMELHO LIGADO (nível alto)";
+    }
+
+    document.getElementById("sensorOut").innerText =
+        `Valor Lido: ${valor}\nAção: ${saida}`;
+}
+</script>
+
+
+
+</body>
+</html>
